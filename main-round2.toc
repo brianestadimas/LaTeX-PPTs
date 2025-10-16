@@ -1,0 +1,11 @@
+\acswitchoff 
+\beamer@sectionintoc {1}{Introduction}{2}{0}{1}
+\beamer@subsectionintoc {1}{1}{Training State}{5}{0}{1}
+\beamer@sectionintoc {2}{Previous Research}{6}{0}{2}
+\beamer@subsectionintoc {2}{1}{Deep Quantum Transformer Network}{7}{0}{2}
+\beamer@subsectionintoc {2}{2}{GenSC-6G}{11}{0}{2}
+\beamer@subsectionintoc {2}{3}{QuantVLM}{14}{0}{2}
+\beamer@sectionintoc {3}{Previous Projects}{15}{0}{3}
+\beamer@subsectionintoc {3}{1}{Digital Avatar}{16}{0}{3}
+\beamer@subsectionintoc {3}{2}{AI/LLM Prototypes}{17}{0}{3}
+\beamer@sectionintoc {4}{Future Directions}{18}{0}{4}

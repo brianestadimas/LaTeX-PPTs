@@ -1,0 +1,1189 @@
+\documentclass[10pt,aspectratio=169]{beamer}
+\usepackage{KHU}
+\usepackage{CJK}
+
+\input{./source/Accronyms.tex}   
+\input{./source/Notations.tex}
+% ================================================================================
+% Metadata
+% ================================================================================
+
+\title{Immersive Generative AI:\\ Explainability, Robustness, and Scalability}
+\subtitle{Interview for PhD Position in Machine Learning}
+\author{Brian Estadimas Arfeto, M.Sc. Candidate}
+\institute[COMP]{Department of Electronics and Information Convergence Engineering}
+%\date{\today}
+\date{May 8, 2025}
+
+% ================================================================================
+% Main Body
+% ================================================================================
+
+\begin{document}
+\maketitle % generate the title slide
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%          Introduction          %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+\section{Introduction}
+
+\begin{frame}{Introduction}
+  \framesubtitle{Introduction - Research Interests}
+
+  \cols{
+    % Left column: your existing quantum block
+\col[0.44]{
+  \begin{block}{Research Interests}
+    \begin{itemize}
+      \item Model robustness and multimodal generative AI
+      \item Compact models for edge and mobile deployment
+      \item Semantic communication in next-generation networks
+      \item AI system architecture
+      \item Expanding generative AI to new application domains
+      \item Explainable AI
+    \end{itemize}
+  \end{block}
+}
+
+
+    % Right column: name + two roles
+    \col[0.56]{
+      \begin{itemize}
+        \item \textbf{Brian Estadimas Arfeto}
+
+        \medskip
+        \item <+-> \textbf{M.S.\ Candidate}, Electronic Engineering \& Software Convergence, Kyung Hee Univ.
+        \begin{itemize}
+          \item Research on robustness of generative AI for semantic communications \& quantum computing
+          \item Architected-base approach and developed compact generative AI models optimized for edge inference
+        \end{itemize}
+
+        \medskip
+        \item <+-> \textbf{AI Engineer \& MLOps (part-time)}
+        \begin{itemize}
+          \item Took NLP/CV pipelines from prototype to production
+          \item Managed MLOps pipelines for transformer-based AI models (RAG, SFT) targeting mobile, robotic and platforms
+
+        \end{itemize}
+      \end{itemize}
+    }
+  }
+\end{frame}
+
+
+
+\subsection{Training State}
+\begin{frame}{Introduction}
+    \framesubtitle{Training State} % Subtitle text
+\cols{
+    %––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––
+    \col[0.4]{
+      % empty top box
+\begin{block}{Research Outcome}
+Published 8 peer-reviewed papers during M.S. research, several in high-impact journals (IF \(>8\)).
+\end{block}
+
+
+      % certifications box
+      \begin{block}{Certifications}
+        \begin{itemize}
+          \item DeepLearning.AI – GAN Specialization / Diffusion 
+          \item University of Helsinki – AI Foundations (Intro \& Advanced)  
+          \item IBM Quantum Challenge 2023  
+          \item Udemy – Spring Framework, Spring Boot, REST, JPA, Hibernate  
+        \end{itemize}
+      \end{block}
+    }
+
+    %––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––
+    \col[0.6]{
+      \begin{itemize}
+        \item \textbf{Generative AI \& Applicability}
+          \begin{itemize}
+            \item QuantVLM (ongoing, 2025) 
+            \item GenSC-6G, \emph{IEEE Communications Magazine} (2024; IF 8.3)   
+            \item Segment Anything Meets Semantic Communication, \emph{CVPR arXiv} (2023)
+          \end{itemize}
+
+        \medskip
+        \item \textbf{Foundation Model \& Applicability}
+          \begin{itemize}
+            \item Deep Quantum-Transformer Networks, \emph{IEEE IoT Journal} (2024; IF 10.6)  
+            \item Beam Prediction in mmWave V2I, ICTC (2024)  
+            \item Integrating Sustainable Big AI, \emph{IEEE Wireless Communications} (2024; IF 10.9)
+          \end{itemize}
+
+        \medskip
+        \item \textbf{Information System}
+          \begin{itemize}
+            \item Factors Influencing User Intention in Opening Personal Data, ICIC (2020)
+          \end{itemize}
+      \end{itemize}
+    }
+  }
+\end{frame}
+
+
+\section{Previous Research}
+
+
+\subsection{Deep Quantum Transformer Network}
+\begin{frame}{Multimodal Learning for V2I}
+    \framesubtitle{Deep Quantum Transformer Network for multi-modal Beam Prediction  (Transaction Journal)} % Subtitle text
+\cols{
+\col[0.6]{
+\begin{itemize}
+    \item \textbf{Multi-Modal Beam Prediction:} Utilizes data from GPS, LiDAR, and camera sensors to predict optimal beam directions for mmWave V2I communication.
+    \begin{itemize}
+        \item Leverages diverse sensor inputs to address challenges like NLoS, urban obstacles, and high mobility.
+        \item Enhances accuracy and stability in dynamic V2I environments.
+    \end{itemize}
+    \item \textbf{DeepSense 6G Dataset:} A large-scale real-world dataset capturing multi-modal V2I scenarios for 6G applications.
+    \begin{itemize}
+        \item Includes sensor data from mmWave, LiDAR, RGB cameras, and GPS in various conditions.
+        \item Serves as a benchmark for developing advanced machine-learning models for beam prediction.
+    \end{itemize}
+\end{itemize}
+
+
+}
+\col[0.4]{
+
+\begin{figure}
+    \includegraphics[width=\linewidth]{Figures/DS1.png}
+    \capso{DeepSense 6G Testbed}{https://www.deepsense6g.net/}{DeepSense 6G}
+\end{figure}
+
+}
+
+}
+\end{frame}
+
+
+\begin{frame}{Multimodal Learning for V2I}
+    \framesubtitle{Deep Quantum Transformer Network for multi-modal Beam Prediction | System Model\footnote{Tariq, Shehbaz, Brian E. Arfeto, et al. "Deep Quantum-Transformer Networks for Multi-Modal Beam Prediction in ISAC Systems." IEEE Internet of Things Journal (2024).}} % Subtitle text
+
+\cols{
+
+\col[0.5]{
+
+            \textbf{Received Symbol}:
+           $\mathsf{y} = \M{h}^\dagger \M{f}_{m} \mathsf{x} + \mathsf{n}$
+            \begin{itemize}
+                \item $\M{h}$: channel vector,
+                \item $\M{f}_{m}$: beamforming vector from codebook $\mathcal{F}$,
+                \item $\mathsf{n} \sim \mathcal{N}_{\mathrm{c}}(0, \sigma^2)$: noise.
+                \item \textbf{Objective}: Maximize received signal power $ \mathbb{E}[|\mathsf{y}|^2] $.
+            \end{itemize}
+            
+            \textbf{Optimal Beam Selection}:
+           $ i^{\star} = \arg \max_i \,  p_i, \quad \M{f}^{\star} = \M{f}_{i^{\star}}$
+            
+            
+            \textbf{Optimization Objective}:
+            $\M{\Theta}^{\star} = \arg\max_{\M{\Theta}} \Pr\left[\M{f}_\mathrm{opt} = \M{f}^{\star} \big| \M{S}, \M{\Theta}\right]$
+  
+}
+
+\col[0.5]{
+
+
+
+\begin{figure}
+    \includegraphics[width=\linewidth]{Figures/DQT/system.eps}
+    \caption{Multi-Modal Beam Prediction System Model}
+\end{figure}
+}
+}
+\end{frame}
+
+\begin{frame}{Multimodal Learning for V2I}
+    \framesubtitle{Deep Quantum Transformer Network  for multi-modal Beam Prediction | Proposed Architecture} % Subtitle
+
+\cols{
+\col[0.5]{
+
+        \begin{itemize}
+            \item All processed outputs are concatenated and fused using a multi-layer perceptron (MLP):
+            \begin{align*}
+                \M{\zeta}_\star = \M{\zeta}(\hat{\M{g}}) \oplus \M{\zeta}(\M{P}^{\prime\prime}) \oplus \M{\zeta}(\M{Q})
+            \end{align*}
+            where $\oplus$ denotes the concatenation of the GPS, LiDAR, and RGB image features.
+            
+            \item The MLP predicts the optimal beam index $\M{f}^\star$ by maximizing the probability distribution over beamforming vectors.
+        \end{itemize}
+
+
+}
+\col[0.5]{
+\begin{figure}
+        \includegraphics[width=1\linewidth]{Figures/DQT/circuit.eps}
+    \caption{A deep QTN for multi-modal data processes GPS, RGB, and LiDAR inputs. GPS data is quantum-embedded via a VQC; RGB data undergoes patch embedding through ViT; LiDAR data is standardized and processed via 1D CNN layers.}
+\end{figure}
+}
+
+}
+\end{frame}
+
+% \begin{frame}{Quantum Machine Learning}
+%     \framesubtitle{Deep Quantum Transformer Network for multi-modal Beam Prediction | Proposed Architecture} % Subtitle
+% \begin{figure}
+%     \centering
+%     \includegraphics[width=0.7\linewidth]{Figures/DQT/GPS.eps}
+%     \caption{Enter Caption}
+% \end{figure}
+% \end{frame}
+
+
+
+
+\begin{frame}{Multimodal Learning for V2I}
+    \framesubtitle{Deep Quantum Transformer Network for multi-modal Beam Prediction | Results} % Subtitle text
+\begin{figure}
+    \centering
+    \includegraphics[width=0.9\linewidth]{Figures/DQT/Fig5.pdf}
+    \caption{Comparative analysis of top-$K$ prediction accuracy across models. This comparison outlines the effectiveness of the proposed models against existing models by evaluating the accuracy of beam index predictions within $64$ array beam vectors. The testing data has been sampled randomly from Scenarios~$31$--$34$, and each model has been trained for $50$ epochs.}
+\end{figure}
+
+
+\end{frame}
+
+\subsection{GenSC-6G}
+\begin{frame}{GenSC-6G}
+  \framesubtitle{Prototype Testbed for Generative AI, Quantum \& Semantic Communication (Magazine)}
+
+\cols{
+\col[0.6]{
+    {\small
+    \begin{itemize}
+        \item \textbf{Problem Statement}: Existing 6G semantic communication testbeds are costly and rigid, lacking native support for generative AI and quantum processing.
+        \item \textbf{Modular SC Architecture}: A flexible prototype that enables plug-and-play encoders (CNN/ViT), channel modules (classical/quantum), and decoders for rapid experimentation.
+        \item \textbf{Generative AI–Enhanced Knowledge Base}: Automated diffusion and LLM-based synthesis of semantic data, facilitating large-scale dataset creation and dynamic KB updates.
+        \item \textbf{End-to-End Case Studies}: Comprehensive evaluation on classification, localization, upsampling recovery, and edge LLM inference under varied noise and channel conditions.
+    \end{itemize}
+    }
+}
+\col[0.4]{
+            \begin{figure}
+                \includegraphics[width=0.8\linewidth]{Figures/GenSC/Fig1.pdf} 
+            \end{figure}
+}
+}
+\end{frame}
+
+\begin{frame}{GenSC-6G}
+  \framesubtitle{Prototype Testbed for Generative AI, Quantum \& Semantic Communication - System Model}
+  \vspace{-0.75cm}
+\begin{figure}
+    \centering
+    \includegraphics[width=0.80\linewidth]{Figures/GenSC/Fig2.pdf}
+%\caption{
+%A GenSC-6G testbed prototype.
+%The large-AI SC testbed framework prototypes a flexible architecture in which the backbone encoder and communication modules are alterable to fit any backend, and the semantic decoders can be adapted for various downstream goal-oriented tasks. The overall pipeline is as follows. Inputs from the GenSC-6G dataset pass through a configurable backbone encoder to extract semantic features. These embeddings are either enhanced via quantum distributed learning on QPUs or processed classically on CPUs. The features are then transmitted over JSCC‑enabled channels (classical or CV‑QKD quantum links). At the receiver, task‑aware decoders conditionally perform semantic upsampling, localization, classification, and LLM‑based text generation.
+%\vspace{-0.2cm}
+%}
+\end{figure}
+
+
+\end{frame}
+
+\begin{frame}{GenSC-6G}
+  \framesubtitle{Prototype Testbed for Generative AI, Quantum \& Semantic Communication - Result \& Case Study}
+  \vspace{-0.85cm}
+\begin{figure}
+    \centering
+    \includegraphics[width=0.57\linewidth]{Figures/GenSC/Fig4.pdf}
+\caption{
+Overview of case studies demonstrating downstream goal-oriented tasks from encoded features and their common metrics, including semantic compression, object localization, recovery through upsampling and diffusion, and post-processing with LLM, illustrating the adaptability of encoded features. Herein, the average compression rate of the dataset reduces to $99.993\%$, which is compressed to nearly zero.
+\vspace{-0.2cm}
+}
+\end{figure}
+
+
+\end{frame}
+
+
+
+\subsection{QuantVLM}
+\begin{frame}{QuantVLM}
+  \framesubtitle{Towards the First Multimodal LLM Applied to Optical Quantum Computing (Ongoing work)}
+
+  \cols{
+    \col[0.5]{
+      {\small
+      \begin{itemize}
+        \item \textbf{Quantum State Tomography Challenge}:  
+          Reconstructing an unknown quantum state requires many delicate measurements and often collapses the state, making it hard to capture the full picture reliably.
+        \item \textbf{Our Solution}:  
+          We adapted a vision–language model by updating its visual encoder (adding 2D rotary embeddings and lightweight layers) and performed supervised fine-tuning with LoRA to teach it to recognize quantum state images.
+        \item \textbf{Step-by-Step Reasoning}:  
+          Inspired by DeepSeek, we use chain-of-thought prompts so the model explains its logic in stages—identifying features like interference patterns, then mapping them to quantum parameters.
+      \end{itemize}
+      }
+    }
+    \col[0.5]{
+      \vspace{-0.85cm}
+      \begin{figure}
+        \includegraphics[width=1.025\linewidth]{Figures/QuantVLM.png}
+      \end{figure}
+    }
+  }
+\end{frame}
+
+
+
+
+
+
+
+\section{Previous Projects}
+
+\subsection{Digital Avatar}
+\begin{frame}{Digital Avatar}
+  \framesubtitle{AI/LLM Projects}
+  \vspace{-0.5cm}
+  \begin{columns}
+    \begin{column}{0.48\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{Figures/Pro1}
+      \captionof{figure}{Prototype 1: Robotic avatar integrating the Qwen Omni vision–language model, real-time TTS, and a Raspberry Pi. Video: {\color{blue}\href{https://youtu.be/e-ROigXMGz4}{https://youtu.be/e-ROigXMGz4}}}
+    \end{column}
+    \begin{column}{0.53\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{Figures/Pro2}
+      \captionof{figure}{Prototype 2: Digital avatar designed for interview scenarios and real-time conversational interaction.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\subsection{AI/LLM Prototypes}
+\begin{frame}{AI/LLM Prototypes (cont.)}
+  \framesubtitle{Additional Projects}
+  \vspace{-1.3cm}
+  \begin{columns}
+    \begin{column}{0.48\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{Figures/Pro4}
+      \captionof{figure}{Prototype 4: Retrieval-Augmented Generation pipeline with domain-specific dataset fine-tuning for enhanced knowledge access.}
+    \end{column}
+      \vspace{-0.5cm}
+    \begin{column}{0.22\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{Figures/Pro3}
+      \captionof{figure}{Prototype 3: Mobile LLM optimized with quantization (AWQ) and pruning for offline usage.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+
+
+
+\section{Future Directions}
+
+\begin{frame}{Future Directions: LLM Challenges in Robotics}
+  \framesubtitle{LLMs in Robotics — The Next Frontier}
+	\vspace{-0.2cm}
+  \begin{block}{Problem Motivation}
+    \begin{itemize}
+      \item \small LLM is SOTA in most of the tasks (Scientific - NatureLM: DNA reconstruction, drug discovery; Healthcare - MedPalm2: Medical diagnosis/radiology; Industry - CodeQwen, CodeGPT: Code generation)
+      \item \small Traditional robotic/industrial control systems rely on pre-programmed instructions, less adaptability and need manual coding.
+      \item \small LLMs are advancing to the point where they can replace humans in coding tasks. \footnote{Jiang, Juyong, et al. "A Survey on Large Language Models for Code Generation." arXiv preprint arXiv:2406.00515 (2024).}
+      \item \small Zero-shot challenge: Pretrained LLM have all knowledge of human interaction in history (eg. watering plant, feeding animal, talking). 
+    \end{itemize}
+  \end{block}
+
+  \begin{block}{Connecting the Dots}
+    \small By uniting LLMs' human-level reasoning, code generation, and real-world interaction knowledge, we can unlock autonomous tasks that understand instructions and write their own control logic and compiler.
+  \end{block}
+\end{frame}
+
+
+\begin{frame}{Future Directions: PaLM-E}
+  \framesubtitle{PaLM-E — Generalist Robot Model with Language and Vision Intelligence}
+
+  \cols{
+    \col[0.50]{
+        \begin{itemize}
+          \item Introduced \textbf{PaLM-E}, a multimodal, general-purpose embodied language model built on:
+          \begin{itemize}
+            \item PaLM-540B for language understanding
+            \item ViT-22B for high-capacity visual input
+          \end{itemize}
+          \item \textbf{Injects real-world observations} (e.g., images, robot states) into a pre-trained language model as token embeddings
+          \item Solves diverse tasks across multiple robot platforms, including object manipulation, scene understanding, and instruction following
+          \item Achieves SOTA on OK-VQA benchmark.
+        \end{itemize}
+    }
+
+    \col[0.50]{
+      \begin{figure}
+        \includegraphics[width=0.9\linewidth]{Figures/palme1}
+      \end{figure}
+      \vspace{-0.4cm}
+      \begin{figure}
+        \includegraphics[width=0.9\linewidth]{Figures/palme2}
+      \end{figure}
+    }
+  }
+\end{frame}
+
+\begin{frame}{Future Directions: Usage of LLM}
+  \framesubtitle{PaLM-E — Generalist Robot Model with Language and Vision Intelligence}
+
+  \cols{
+    \col[1]{
+    
+    \vspace{-0.4cm}
+      \begin{figure}
+        \includegraphics[width=0.72\linewidth]{Figures/palme3}
+      \end{figure}
+    }
+
+  }
+\end{frame}
+
+\begin{frame}{Future Directions: Usage of LLM}
+  \framesubtitle{PaLM-E — Generalist Robot Model with Language and Vision Intelligence}
+
+  \cols{
+    \col[1]{
+    
+    \vspace{-0.4cm}
+      \begin{figure}
+        \includegraphics[width=0.72\linewidth]{Figures/palme4}
+      \end{figure}
+    }
+
+  }
+\end{frame}
+
+\begin{frame}{Future Directions: Zero-shot}
+  \framesubtitle{PaLM-E — Generalist Robot Model with Language and Vision Intelligence}
+
+   \cols{
+    \col[0.5]{
+    
+    \vspace{-0.4cm}
+      \begin{figure}
+        \includegraphics[width=0.92\linewidth]{Figures/palme5}
+      \end{figure}
+    }
+    \col[0.5]{
+    
+    \vspace{-0.4cm}
+      \begin{figure}
+        \includegraphics[width=0.92\linewidth]{Figures/palme6}
+      \end{figure}
+    }
+
+  }
+
+  \vspace{0.2cm}
+  \begin{block}{Results}
+    \small A person asks a mobile robot to bring a bag of chips to them. To successfully complete the task, PaLM-E produces a plan to find the drawer and open it and then responds to changes in the world by updating its plan as it executes the task. In the second example, the robot is asked to grab a green block. Even though the block has not been seen by that robot, PaLM-E still generates a step-by-step plan that generalizes beyond the training data of that robot.
+  \end{block}
+\end{frame}
+
+
+\begin{frame}{Future Directions: Low Level Controller}
+  \framesubtitle{Analyze PaLM-E — Low level controller vs Direct control}
+
+   \cols{
+    \col[1]{
+    
+    \vspace{-0.4cm}
+      \begin{figure}
+        \includegraphics[width=0.42\linewidth]{Figures/palme8}
+      \end{figure}
+    }
+    }
+
+  \vspace{0.2cm}
+\begin{block}{Insight}
+  \small
+  Although PaLM-E enables high-level reasoning and planning, it still relies on traditional low-level controllers (e.g., for motor control and actuation). The LLM produces a semantic plan, but execution is delegated to a motion planning and control stack.\\[0.3em]
+
+  \textbf{Limitation:} The use of fixed low-level controllers restricts adaptability, fails under unmodeled conditions, and prevents full autonomy. Shows hardcoded behavior and difficulty to scale.
+\end{block}
+
+\end{frame}
+
+\begin{frame}{Proposed Work: Enable More Control}
+  \framesubtitle{Analyze PaLM-E — Low level controller vs Direct control}
+  \cols{
+    \col[1]{
+    
+    \vspace{-0.4cm}
+      \begin{figure}
+        \includegraphics[width=0.85\linewidth]{Figures/palme9}
+      \end{figure}
+    }
+
+  }
+\end{frame}
+
+\begin{frame}{Proposed Work: Prompt Engineering}
+  \framesubtitle{Finetuning vs Prompt Engineering}
+  \begin{figure}
+  
+    \hspace*{-0.8cm} % Adjust the negative value to control how far left
+    \includegraphics[width=0.81\linewidth]{Figures/med6.png}
+  \end{figure}
+\end{frame}
+
+\begin{frame}{Proposed Work: RAG}
+\vspace{-0.7cm}
+  \framesubtitle{Retrieve servo information and specifications}
+  \begin{figure}
+    \hspace*{-0.8cm} % Adjust the negative value to control how far left
+    \includegraphics[width=0.75\linewidth]{Figures/med8.png}
+  \end{figure}
+\end{frame}
+
+\begin{frame}{Proposed Work: Smaller Model, Edge Device Integration}
+  \framesubtitle{ControllerLM: 7B Multimodal LLMs for End-to-End Autonomous Robot Control with Qwen}
+
+  \cols{
+    \col[0.50]{
+        \begin{itemize}
+          \item \textbf{Limitations of PaLM-E}:
+          \begin{itemize}
+            \item Built on PaLM-540B (language) and ViT-22B (vision) — requires massive memory and TPU infrastructure.
+            \item Not feasible for real-time edge deployment or GPU-based robotic systems.
+          \end{itemize}
+          \item \textbf{ControllerLM — Our Proposal}:
+          \begin{itemize}
+            \item Distilled from PaLM-E into a lightweight 7B architecture using Qwen-VL (Omni).
+            \item Runs on single GPU or edge devices with reduced memory footprint.
+            \item +-100X Faster model loading and inference, faster computation, MORE RESPONSIVE
+          \end{itemize}
+        \end{itemize}
+    }
+
+    \col[0.50]{
+      \begin{figure}
+        \includegraphics[width=0.9\linewidth]{Figures/palme1}
+      \end{figure}
+      \vspace{-0.4cm}
+      \begin{figure}
+        \includegraphics[width=0.9\linewidth]{Figures/qwen}
+      \end{figure}
+    }
+  }
+\end{frame}
+
+\begin{frame}{Architectural Efficiency: Why RoPE Matters}
+  \framesubtitle{Rotary Position Embedding (RoPE) — Enabling Smaller Yet Smarter Models}
+
+  \cols{
+    \col[0.52]{
+      \begin{itemize}
+        \item \textbf{Zero Extra Parameters}:
+        \begin{itemize}
+          \item No need for learnable positional embeddings.
+          \item Keeps model size compact.
+        \end{itemize}
+
+        \item \textbf{Efficient Computation}:
+        \begin{itemize}
+          \item Applies lightweight sinusoidal rotations to q/k vectors.
+          \item No new parameters — just math (rotation) - much cheaper than extra embeddings.
+        \end{itemize}
+
+        \item \textbf{Built-In Relative Awareness}:
+        \begin{itemize}
+          \item Attention becomes aware of relative token positions ($i - j$).
+          \item Improves performance in syntax, logic, and structure.
+        \end{itemize}
+
+      \end{itemize}
+    }
+
+    \col[0.48]{
+      \begin{figure}
+        \includegraphics[width=0.98\linewidth]{Figures/rope} % Replace with your RoPE illustration
+        \caption*{\tiny RoPE rotates token embeddings in frequency-aligned 2D subspaces.}
+      \end{figure}
+    }
+  }
+\end{frame}
+
+
+
+\begin{frame}{Proposed Work: More Modalities, Distillation}
+  \framesubtitle{ControllerLM: 7B Multimodal LLMs for End-to-End Autonomous Robot Control with Qwen}
+\vspace{-0.5cm}
+  \begin{itemize}
+    \item \textbf{Multimodal Expansion}:
+    \begin{itemize}
+      \item Qwen Omni as base model - \textbf{images, video frames, audio commands, robot states, and text prompts}.
+      \item + Audio encoder + Video encoder
+    \end{itemize}
+
+    \item \textbf{Knowledge Distillation from PaLM-E}:
+    \begin{itemize}
+      \item ControllerLM is trained using \textbf{distillation from PaLM-E} (540B), transferring reasoning capability and planning behaviors.
+      \item Uses PaLM-E outputs as supervision to align smaller 7B model to expert-level performance and increase capabilities/zero-shot.
+    \end{itemize}
+  \end{itemize}
+
+  \begin{figure}
+  \vspace{-0.1cm}
+    \hspace*{-0.8cm}
+    \includegraphics[width=0.6\linewidth]{Figures/distill}
+  \end{figure}
+\end{frame}
+
+
+
+\begin{frame}{Proposed Work: SFT with Reasoning}
+  \framesubtitle{ControllerLM: Multimodal Chain-of-Thought Fusion for Robot Planning}
+  \cols{
+    \col[0.50]{
+      \begin{itemize}
+        \item \textbf{Finetuning:}
+        \begin{itemize}
+          \item SFT with controlled dataset to enable more accuracy and prevent accidental outputs.
+        \end{itemize}
+
+        \item \textbf{Ensembled Reasoning:}
+        \begin{itemize}
+          \item Combines multiple Chain-of-Thoughts (CoT) from different inputs: \textbf{text, vision, audio, robot state}.
+          \item Inspired by ensemble learning — but at the reasoning step level, not just output voting.
+        \end{itemize}
+
+        \item \textbf{Why It Matters:}
+        \begin{itemize}
+          \item Increases robustness in planning by aggregating diverse reasoning paths.
+          \item Improves zero-shot adaptation and error recovery in ambiguous tasks.
+        \end{itemize}
+      \end{itemize}
+    }
+
+    \col[0.50]{
+      \begin{figure}
+        \includegraphics[width=0.8\linewidth]{Figures/reasoning}
+      \end{figure}
+      \vspace{-0.4cm}
+      \begin{figure}
+        \includegraphics[width=0.8\linewidth]{Figures/reasoning2}
+      \end{figure}
+    }
+  }
+\end{frame}
+
+
+\begin{frame}{Proposed Work: Full Pipeline}
+  \cols{
+    \col[1]{
+    
+    \vspace{-0.8cm}
+      \begin{figure}
+        \includegraphics[width=0.55\linewidth]{Figures/palme9}
+      \end{figure}
+    }
+
+  }
+\end{frame}
+
+
+
+
+
+
+
+
+
+
+
+
+
+%
+%
+%\begin{frame}{Future Directions: LLM Challenges Healthcare}
+%  \framesubtitle{LLM Challenges in Healthcare — The Grand Milestone}
+%
+%  \begin{block}{Problem Motivation}
+%    \begin{itemize}
+%      \item LLMs have achieved human-level performance in Go, protein folding, and general QA — but \textbf{healthcare remains a grand challenge}.
+%      \item Early models like Med-PaLM showed promise, but lacked alignment with clinician standards and suffered from factuality issues.
+%      \item \textbf{Med-PaLM 2} demonstrates expert-level performance — surpassing physicians on 8 of 9 clinical axes.
+%      \item \textbf{Unlike traditional discriminative AI}, LLMs enable open-ended reasoning, richer explanations, and adaptability to unseen queries — essential for dynamic clinical settings.
+%    \end{itemize}
+%  \end{block}
+%
+%  \vspace{0.2cm}
+%  \begin{block}{Why It Matters}
+%    Reliable medical LLMs can transform diagnosis, patient education, and clinical decision support — but require explainability, safety, and expert-level reasoning.
+%  \end{block}
+%\end{frame}
+%
+%
+%
+%
+%\begin{frame}{Future Directions: Med-PaLM 2}
+%  \framesubtitle{Med-PaLM 2 — Toward Trustworthy, Expert-Level Clinical AI}
+%
+%  \cols{
+%    \col[0.50]{
+%        \begin{itemize}
+%          \item Introduced \textbf{Med-PaLM 2}, a domain-adapted LLM built on PaLM 2 with:
+%          \begin{itemize}
+%            \item Medical-specific fine-tuning and instruction alignment
+%            \item \textbf{Ensemble prompting} for improved reasoning and factuality
+%          \end{itemize}
+%          \item Achieved \textbf{86.5\% accuracy} on USMLE-style QA (MedQA)
+%          \item Demonstrates superior performance across diverse clinical and biomedical datasets:
+%          \begin{itemize}
+%            \item PubMedQA, MedMCQA, and MMLU-clinical
+%          \end{itemize}
+%        \end{itemize}
+%    }
+%
+%    \col[0.50]{
+%      \begin{figure}
+%        \includegraphics[width=1\linewidth]{Figures/medpalm2}
+%        \caption{Med-PaLM 2 performance on MedQA and clinical benchmarks}
+%      \end{figure}
+%    }
+%  }
+%\end{frame}
+%
+%\begin{frame}{Future Directions: Usage of LLM}
+%  \framesubtitle{Med-PaLM 2 — Toward Trustworthy, Expert-Level Clinical AI}
+%
+%  \cols{
+%    \col[0.6]{
+%      \begin{figure}
+%        \includegraphics[width=\linewidth]{Figures/med1.png}
+%      \end{figure}
+%    }
+%
+%   \col[0.4]{
+%      \begin{figure}
+%        \includegraphics[width=\linewidth]{Figures/med2.png}
+%      \end{figure}
+%    }
+%  }
+%\end{frame}
+%
+%\begin{frame}{Future Directions: Usage of LLM}
+%	\vspace{-1.0cm}
+%  \begin{figure}
+%    \centering
+%    \includegraphics[width=0.45\linewidth]{Figures/med3}
+%  \end{figure}
+%
+%  \vspace{-0.3cm}
+%
+%  \begin{block}{\small Adversarial (General) Set Highlights}
+%    \small
+%    \begin{itemize}
+%      \item \small Designed to probe LLM limitations in complex, sensitive topics:
+%      \item \small Covers \textbf{health equity, mental health, substance use, COVID-19, obesity, suicide}, and \textbf{medical misinformation}.
+%    \end{itemize}
+%  \end{block}
+%\end{frame}
+%
+%
+%\begin{frame}{Future Directions: Reasoning}
+%	\framesubtitle{Med-PaLM 2 — Toward Trustworthy, Expert-Level Clinical AI}
+%	\vspace{-0.65cm}
+%  \begin{figure}
+%    \centering
+%    \includegraphics[width=0.62\linewidth]{Figures/med4}
+%    \caption{Illustration of Ensemble Refinement (ER) with Med-PaLM 2. In this approach, an LLM is conditioned on multiple possible reasoning paths that it generates to enable it to refine and improves its answer.}
+%  \end{figure}
+%
+%  \vspace{-0.3cm}
+%
+%  \begin{block}{\small Improved Clinical Reasoning with Ensemble Refinement}
+%    \small
+%    \begin{itemize}
+%      \item Med-PaLM 2 leverages multiple diverse reasoning chains to enhance factuality and reduce hallucinations.
+%      \item Each reasoning path is generated independently, then compared to refine the final answer.
+%      \item This mimics expert cross-checking — enabling the model to explain, verify, and revise its own thought process.
+%    \end{itemize}
+%  \end{block}
+%\end{frame}
+%
+%\begin{frame}{Future Directions: LLM Getting Close to a Doctor}
+%  \vspace{-1.05cm}
+%\begin{figure}
+%    \centering
+%    \includegraphics[width=0.60\linewidth]{Figures/paper3}
+%\end{figure}
+%
+%\end{frame}
+%
+%% TODO COT -> Explainable AI
+%% TODO Finetuning
+%% TODO RAG
+%
+%\begin{frame}{Future Directions: Domain-Specific Finetuning}
+%  \framesubtitle{Why Finetuning on Medical Data Matters for LLMs}
+%  \vspace{-0.70cm}
+%  \begin{figure}
+%    \centering
+%    \includegraphics[width=0.55\linewidth]{Figures/med5}
+%    \caption{
+%    Domain-specific finetuning pipeline for clinical LLMs. \textbf{(A)} Structured and unstructured electronic medical records (EMRs) are extracted and preprocessed to form a curated dataset. \textbf{(B)} This dataset is used to finetune a base LLM (e.g., PaLM 2) using supervised medical instruction examples. \textbf{(C)} Prompting strategies include system-level instructions (e.g., act as a doctor) and diverse user-level queries to guide clinical reasoning. \textbf{(D)} The finetuned model produces responses grounded in medical knowledge with improved factuality, relevance, and alignment to clinical norms. 
+%    }
+%  \end{figure}
+%  \vspace{-0.3cm}
+%\end{frame}
+%
+%\begin{frame}{Future Directions: Finetuning with Limited Medical Data}
+%  \framesubtitle{Specializing LLMs Like Med-PaLM 2 and Qwen-3 for Clinical Use}
+%\vspace{-0.5cm}
+%  \begin{block}{Problem Motivation}
+%    \begin{itemize}
+%      \item  \small\textbf{Finetuning} enables adapting a pretrained LLM to healthcare using relatively small, curated datasets.
+%      \item \small Models like \textbf{Med-PaLM 2} and \textbf{Qwen-3} provide strong baselines for low-resource clinical finetuning.
+%      \item \small Typical medical data includes:
+%      \begin{itemize}
+%        \item \small De-identified clinical notes (EHRs, discharge summaries)
+%        \item \small QA benchmarks (MedQA, PubMedQA, MedMCQA)
+%        \item \small Drug information, radiology findings, and synthetic patient dialogues
+%      \end{itemize}
+%    \end{itemize}
+%  \end{block}
+%
+%  \vspace{0.2cm}
+%  \begin{block}{Why It Matters}
+%    Finetuned LLMs support clinical decision-making, patient-facing answers, and domain-specific reasoning — but require careful handling due to:
+%    \begin{itemize}
+%      \item \small \textbf{Data privacy and bias risks}
+%      \item \small \textbf{Hallucination without continual updates}
+%      \item \small \textbf{Overfitting or forgetting general knowledge}
+%    \end{itemize}
+%  \end{block}
+%\end{frame}
+%
+%\begin{frame}{Future Directions: Domain-Specific Finetuning}
+%  \framesubtitle{Finetuning vs Prompt Engineering}
+%  \begin{figure}
+%  
+%    \hspace*{-0.8cm} % Adjust the negative value to control how far left
+%    \includegraphics[width=0.81\linewidth]{Figures/med6.png}
+%  \end{figure}
+%\end{frame}
+%
+%\begin{frame}{Future Directions: LLM with Explainable AI}
+%\vspace{-0.7cm}
+%  \framesubtitle{Using Chain of Thought for Supervised Finetuning}
+%  \begin{figure}
+%    \hspace*{-0.8cm} % Adjust the negative value to control how far left
+%    \includegraphics[width=0.85\linewidth]{Figures/med7}
+%  \end{figure}
+%\end{frame}
+%
+%\begin{frame}{Future Directions: RAG}
+%\vspace{-0.7cm}
+%  \framesubtitle{Using knowledge base to improve answer}
+%  \begin{figure}
+%    \hspace*{-0.8cm} % Adjust the negative value to control how far left
+%    \includegraphics[width=0.75\linewidth]{Figures/med8.png}
+%  \end{figure}
+%\end{frame}
+%
+%
+%
+
+
+
+\begin{frame}{Future Directions}
+    \framesubtitle{Pipeline} 
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{Figures//Future/1.pdf}
+   
+\end{figure}
+\end{frame}
+
+\begin{frame}{Future Directions}
+    \framesubtitle{Pipeline} 
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{Figures//Future/2.pdf}
+   
+\end{figure}
+\end{frame}
+
+\begin{frame}{Future Directions}
+    \framesubtitle{Pipeline} 
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{Figures//Future/3.pdf}
+
+\end{figure}
+\end{frame}
+
+\begin{frame}{Future Directions}
+    \framesubtitle{Pipeline} 
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{Figures//Future/4.pdf}
+  
+\end{figure}
+\end{frame}
+
+\begin{frame}{Future Directions}
+    \framesubtitle{Pipeline} 
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{Figures//Future/5.pdf}
+
+\end{figure}
+\end{frame}
+
+
+
+
+
+%\begin{frame}{Whitebox AI for Wireless NextGen}
+%  \vspace{-1.15cm}
+%\begin{figure}
+%    \centering
+%    \includegraphics[width=0.60\linewidth]{Figures/paper1}
+%\end{figure}
+%
+%
+%\end{frame}
+%
+%
+%
+%\begin{frame}{Large Wireless Model (LWM)}
+%  \vspace{-1.15cm}
+%\begin{figure}
+%    \centering
+%    \includegraphics[width=0.60\linewidth]{Figures/paper2}
+%\end{figure}
+%
+%
+%\end{frame}
+
+
+
+
+\begin{frame}{Recommendations}
+    \framesubtitle{Co-authors and Connections} 
+\begin{figure}
+    \centering
+    \includegraphics[width=0.8\linewidth]{Figures/Connections.pdf}
+   
+\end{figure}
+\end{frame}
+
+\begin{frame}{Other Research Activities}
+  \framesubtitle{Beyond Core Projects}
+  \begin{block}{Other Research Activities}
+    \begin{itemize}
+      \item Managing and configuring lab servers, GPU infrastructure, and compute clusters
+      \item Group study and teaching
+      \item Mentoring junior researchers and guiding their project work
+      \item Reviewing paper submissions on IEEE IoT Journal
+    \end{itemize}
+  \end{block}
+  \begin{block}{Conducting PhD Vision}
+    To pursue a PhD as a platform for conducting high-impact, original research, developing independent thinking, and contributing to advancements that push the boundaries of science and technology. It also serves as a foundation for becoming a thoughtful leader and build connections.
+  \end{block}
+
+\end{frame}
+
+%
+%
+%\section{Appendix}
+%
+%\begin{frame}{Quantum Computing}
+%    \framesubtitle{A New Computing Paradigm} % Subtitle text
+%    \cols{
+%        \col[0.5]{
+%            \begin{itemize}
+%                \item \textbf{Beyond Classical Bits}: Quantum computing harnesses the principles of quantum mechanics to process information in ways beyond classical capabilities, and its fundamental unit is called a qubit. 
+%                \item \textbf{Superposition and Entanglement}: Enable parallel processing and deep correlations.
+%                \item \textbf{Interference}: Refines results by amplifying correct outcomes.
+%                \item \textbf{Potential}: Optimizes complex problems, secures data and simulates nature.
+%            \end{itemize}
+%        }
+%
+%        \col[0.5]{
+%            \begin{figure}
+%                \includegraphics[width=\linewidth]{Figures/quantam.png}
+%                \capso{Quantum Computing Potential}{https://www.cdac.in/index.aspx?id=quantum_computing}{Center for Development of Advance Quantum Computing}
+%            \end{figure}
+%        }
+%    }
+%
+%\end{frame}
+%
+%\begin{frame}{Multimodal Learning for V2I}
+%    \framesubtitle{Deep Quantum Transformer Network for multi-modal Beam Prediction | Data Distribution} % Subtitle text
+%\vspace{-0.5cm}
+%\begin{figure}
+%
+%    \includegraphics[width=0.7\linewidth]{Figures/DQT/data1.pdf}
+%    \caption{The plot shows optimal beam index distributions and kernel density estimates of maximum normalized power across Scenarios~$31$ and $32$ in the DeepSense 6G dataset, highlighting scenario-specific variations in beam selection and power. It reveals data bias that could impact ML model performance if certain samples are overrepresented.}
+%\end{figure}
+%\end{frame}
+%
+%\begin{frame}{Multimodal Learning for V2I}
+%    \framesubtitle{Deep Quantum Transformer Network for multi-modal Beam Prediction | Results} % Subtitle text
+%    \cols{
+%        \col[0.5]{
+%            \begin{figure}
+%                \includegraphics[width=0.7\linewidth]{Figures/DQT/Fig6a.pdf}
+%                \caption{The DBA score shows how QFusionNet-GPS, FusionNet-GPS, and Position-Aided NN models perform across different training data fractions, highlighting their robustness with varied samples.}
+%            \end{figure}
+%        }
+%        \col[0.5]{
+%            \begin{figure}
+%                \includegraphics[width=0.7\linewidth]{Figures/DQT/Fig6b.pdf} 
+%                \caption{The prediction density plot for ViT-S/16-Fusion Quantum illustrates the model's precision in approximating ground truth, with color intensity indicating data point concentration.}
+%            \end{figure}
+%        }
+%    }
+%    \begin{center}
+%        $ \mathsf{DBA} = \frac{1}{K} \sum_{k=1}^K \left(1 - \frac{1}{D} \sum_{i=1}^D \min_{1 \leq j \leq k} \min \left( \frac{1}{\Delta} \left| i_j(\mathbf{f^\star}) - i(\mathbf{f_\text{opt}}) \right|, 1 \right) \right) $
+%    \end{center}
+%
+%
+%\end{frame}
+%\begin{frame}{Quantum Machine Learning}
+%    \framesubtitle{Overview\footnote{Cerezo, Marco, et al. "Challenges and opportunities in quantum machine learning." Nature Computational Science 2.9 (2022): 567-576.}'\footnote{M. C. Caro, H.-Y. Huang, M. Cerezo, et al., “Generalization in quantum machine learning from few
+%training data,” Nature communications, vol. 13, no. 1, p. 4919, 2022.}'\footnote{J. Liu, M. Liu, J.-P. Liu, et al., “Towards provably efficient quantum algorithms for large-scale
+%machine-learning models,” Nature Communications, vol. 15, no. 1, p. 434, 2024.}} % Subtitle text
+%\cols{
+%    \col[0.55]{
+%
+%        \textbf{Quantum Machine Learning}: It is an interdisciplinary field that integrates quantum computing principles with machine learning techniques to enhance data processing capabilities and improve algorithm performance.
+%
+%        
+%        \textbf{Advantages:}
+%            \begin{itemize}
+%                \item \textbf{Enhanced Computation:} Accelerates processing of high-dimensional data.
+%                \item \textbf{Efficient Generalization:} Learns from limited data with strong generalization.
+%                \item \textbf{Scalability:} Handles large-scale models beyond classical limits.
+%            \end{itemize}
+%
+%    }
+%
+%    \col[0.45]{
+%
+%\begin{figure}
+%    \centering
+%    \includegraphics[width=0.75\linewidth]{Figures/QML.png}
+%    \capso{QML Frameworks}{https://www.nature.com/articles/s43588-022-00311-3}{Nature Computational Science}
+%\end{figure}
+%
+%
+%    }
+%}
+%
+%
+%
+%
+%
+%
+%\end{frame}
+%
+%\begin{frame}{Quantum Machine Learning}
+%    \framesubtitle{Variational Quantum Computing} % Subtitle text
+%
+%    \cols{
+%\col[0.33]{
+%\centering
+%\textbf{Data Encoding Layer}
+%\vspace{0.5cm}
+%\begin{figure}
+%    \centering
+%    \includegraphics[width=1\linewidth]{Figures/MQRL/dataEncode.pdf}
+%    \caption{The VQC\footnote{Variational Quantum Circuit} structure encodes input data  by parameterizing it with a vector $\mathbf{w}$, which interacts with the state vector $\mathbf{s}$ via the Hadamard product. This encoded vector is then transformed into quantum states using rotation gates, with the state vector dimension $q$.}
+%\end{figure}
+%
+%}
+%
+%\col[0.33]{
+%\centering
+%\textbf{Processing Layer}
+%\vspace{0.5cm}
+%\begin{figure}
+%    \centering
+%    \includegraphics[width=1\linewidth]{Figures/MQRL/dataProcess.pdf}
+%    \caption{A quantum circuit processes data using the rotation sequence $\M{V}(\M{\gamma}) = \bigotimes_i \M{R}_Z(\gamma_{i_3}) \M{R}_Y(\gamma_{i_2}) \M{R}_X(\gamma_{i_1})$, where $q$ is the dimension of the state vector $\M{s}$.}
+%\end{figure}
+%
+%}
+%
+%\col[0.33]{
+%\centering
+%\textbf{Entanglement Layer}
+%\vspace{0.5cm}
+%\begin{figure}
+%    \centering
+%    \includegraphics[width=1\linewidth]{Figures/MQRL/dataEntangle.pdf}
+%    \caption{Controlled-$Z$ gates are applied in a cyclic pattern to introduce entanglement in the circuit, represented as $\M{E} = \prod_{i=N}^1 \M{C_Z}_{i+1}^i$, with $i+1$ taken modulo $N$.}
+%\end{figure}
+%
+%}
+%
+%    
+%    }
+%
+%\end{frame}
+%
+%
+%\begin{frame}{Future Directions}
+%    \framesubtitle{Integrating Large AI and Quantum Computing | Core Problems} 
+%
+%\begin{block}{Challenges}
+%\begin{itemize}
+%    \item \textbf{Sustainability Concerns:} Training large AI models demands substantial computational resources, leading to significant energy consumption and environmental impact. For instance, training GPT-3 in Microsoft's U.S. data centers can directly evaporate 700,000 liters of clean freshwater. \href{https://arxiv.org/abs/2304.03271}{arXiv}
+%    
+%    \item \textbf{Data Limitations:} The availability of high-quality, human-generated data for training AI models is diminishing. Studies predict that such data may be exhausted between 2026 and 2032, compelling a shift towards synthetic data. \href{https://apnews.com/article/ai-artificial-intelligence-training-data-running-out-9676145bac0d30ecce1513c20561b87d}{AP News}
+%    
+%    \item \textbf{Learning Efficiency:} OpenAI CEO Sam Altman has emphasized the need for AI systems to learn more from less data, rather than relying on massive amounts of synthetic data for training. \href{https://decrypt.co/291193/openais-next-gen-model-hits-performance-wall-report}{EMERGE}
+%\end{itemize}
+%\end{block}
+%
+%
+%
+%
+%\end{frame}
+%
+%
+%
+%\begin{frame}{Future Directions}
+%    \framesubtitle{Integrating Large AI and Quantum Computing | Core Problems} 
+%
+%\begin{block}{Quantum Computing Integration}
+%Quantum computing offers potential solutions to these challenges by enabling more efficient data processing and reducing the computational burden of training large AI models. This integration is expected to lead to more sustainable and effective AI systems. \footnote{Tariq, Shehbaz, et al. "Integrating Sustainable Big AI: Quantum Anonymous Semantic Broadcast." IEEE Wireless Communications 31.3 (2024): 86-99.}
+%\end{block}
+%\begin{figure}
+%    \centering
+%    \includegraphics[width=0.9\linewidth]{SAI.png}
+%\end{figure}
+%
+%\end{frame}
+
+
+\backmatter % generate the final slide
+
+% \appendix
+% \backupbegin
+
+% \begin{frame}{Future Directions}
+%     \framesubtitle{Integrating Large AI and Quantum Computing} 
+
+% \end{frame}
+
+% \begin{frame}{Future Directions}
+%     \framesubtitle{Integrating Large AI and Quantum Computing} 
+
+% \end{frame}
+% \backupend
+\end{document}

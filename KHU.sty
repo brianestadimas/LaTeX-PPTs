@@ -1,0 +1,383 @@
+\ProvidesPackage{khu}[2024/11/07 Beamer Theme for khu by Shehbaz Tariq.]
+
+% ================================================================================
+% Packages
+% ================================================================================
+
+\RequirePackage{tikz}
+\RequirePackage{xcolor}
+
+
+
+\RequirePackage{amsmath}
+\RequirePackage{amssymb}
+\RequirePackage{amsfonts}
+\RequirePackage{amsthm}
+%\RequirePackage{helvet}
+
+\RequirePackage{soul}
+\RequirePackage{verbatim}
+\RequirePackage{hyperref}
+\RequirePackage{listings}
+
+\RequirePackage{pifont}
+\RequirePackage{xparse}
+\RequirePackage{graphicx}
+\RequirePackage{pdfcomment}
+\RequirePackage{etoolbox}
+\RequirePackage{acro}
+\RequirePackage{caption}
+\RequirePackage{animate}
+
+% ================================================================================
+% Color Accents
+% ================================================================================
+
+
+% Use xcolor to define colors by their hex values
+\definecolor{khublue}{RGB}{38, 51, 106}       % Primary blue accent
+\definecolor{khublue2}{RGB}{69, 123, 157}     % Softer blue accent
+\definecolor{khuugrey}{RGB}{150, 150, 150} % Lighter neutral grey for text
+
+\definecolor{skyblue}{RGB}{107, 164, 184}     % Light sky blue for highlights
+
+% Update color settings for titles, headings, etc., to match the blue accents
+\setbeamercolor{title}{fg=white}
+\setbeamercolor{author}{fg=white}
+\setbeamercolor{date}{fg=white}
+\setbeamercolor{institute}{fg=white}
+\setbeamercolor{head}{bg=khublue}
+
+\setbeamercolor{alerted text}{fg=red}
+\setbeamercolor{normal text}{fg=black, bg=white}
+\setbeamercolor{structure}{fg=khublue}
+
+\setbeamercolor{jumbo}{bg=khublue}
+\setbeamercolor{progress bar}{fg=khublue, bg=khuugrey}
+\setbeamercolor{progress bar progress}{use=progress bar, bg=progress bar.fg}
+
+\setbeamercolor{block title}{use=structure, fg=white, bg=khublue}
+\setbeamercolor{block body}{use=structure, fg=black, bg=khublue!10}
+
+% Update hyperlinks for blue accents
+\hypersetup{
+    colorlinks,
+    linkcolor=khublue,
+    anchorcolor=khublue,
+    citecolor=skyblue,
+    urlcolor=khublue,
+}
+
+
+
+% Set sans-serif as default for text, but keep math unaffected
+%\renewcommand{\familydefault}{\sfdefault}
+
+% Switch to sans-serif text but keep math in serif
+% This keeps math in LaTeX's original font
+
+% ================================================================================
+% Fonts
+% ================================================================================
+
+\setbeamerfont{title}					{series=\bfseries, size=\Large}
+\setbeamerfont{subtitle}				{series=\mdseries, size=\normalsize}
+
+\setbeamerfont{author}					{size=\small}
+\setbeamerfont{date}                    {size=\scriptsize}
+\setbeamerfont{institute}				{size=\scriptsize}
+
+\setbeamerfont{alerted text}			{series=\bfseries}
+
+\setbeamerfont{frametitle}				{series=\bfseries}
+\setbeamerfont{framesubtitle}			{series=\mdseries, size=\scriptsize}
+\setbeamerfont{footline}				{size=\scriptsize}
+\setbeamerfont{block title}				{size=\normalsize, series=\bfseries}
+\setbeamerfont{block body}				{size=\normalsize}
+
+
+
+% ================================================================================
+% Basic Settings
+% ================================================================================
+
+% cancel navigation symbols
+\setbeamertemplate{navigation symbols}{}
+
+% prettier boxes
+\setbeamertemplate{blocks}[rounded][shadow=true]
+
+
+
+% bullet points
+\setbeamertemplate{itemize item}{\ding{242}}      % Black right-pointing pointer
+\setbeamertemplate{itemize subitem}{\ding{110}}   % Bullet
+\setbeamertemplate{itemize subsubitem}{\ding{110}}% Black small square
+
+
+
+% paragraph spacing
+\setlength{\parskip}					{5pt}
+
+% code environment
+\lstdefinestyle{mystyle}{
+    commentstyle=\color{khuured2!50},
+    keywordstyle=\color{khuured},
+    numberstyle=\tiny\color{khuugrey},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\scriptsize,
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=5pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=4,
+    xleftmargin=10pt,
+    xrightmargin=10pt,
+}
+\lstset{style=mystyle}
+
+% ================================================================================
+% Slide Templates
+% ================================================================================
+
+
+
+
+
+% Set headline template without background color and include logo on non-title frames
+\setbeamertemplate{headline}{
+    \ifnum\theframenumber=1
+        % Do not display headline for the title page
+    \else
+        \begin{beamercolorbox}[wd=\paperwidth,ht=40pt,dp=0pt]{}
+            \hspace{\dimexpr\paperwidth-50pt}\includegraphics[width=40pt]{source/logo-small.pdf}
+        \end{beamercolorbox}
+    \fi
+}
+
+% Set frame title and subtitle template without background color and in khublue color
+\setbeamertemplate{frametitle}{
+    \begin{picture}(0,0)
+        \ifx\insertframesubtitle\@empty%
+            \put(0,27){\usebeamerfont{frametitle}\color{khublue}\insertframetitle}%
+        \else%
+            \put(0,32){\usebeamerfont{frametitle}\color{khublue} \insertframetitle}%
+            % Draw small rectangle in khublue before subtitle
+            \put(0,20){\textcolor{khublue}{\rule[0ex]{1cm}{5pt}}} % Rectangle before subtitle
+            \put(32,20){\usebeamerfont{framesubtitle}\color{black} \insertframesubtitle} % Subtitle in black
+        \fi
+    \end{picture}
+}
+
+   
+
+
+% title page
+\setbeamertemplate{title page}{
+	\begin{picture}(0,0)
+		\put(-24,67){\includegraphics[width=120pt]{source/logo}}
+        \put(-5,-77){
+            \begin{beamercolorbox}[wd=1.1\paperwidth,ht=140pt]{jumbo}
+            \end{beamercolorbox}
+        }
+        \put(260,-110){\includegraphics[width=200pt]{source/logo-white}}
+		\put(0,45){%
+			\begin{minipage}[t]{0.8\textwidth}  % Adjust width for multiline title
+				\usebeamerfont{title}\usebeamercolor[fg]{title}\inserttitle\par
+			\end{minipage}
+		}
+		\vspace{10pt}
+		\put(0,5){%
+			\begin{minipage}[t]{0.8\textwidth}  % Adjust width for multiline subtitle
+				\usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\insertsubtitle
+			\end{minipage}
+		}
+		\put(0,-45){%
+			\begin{minipage}[t]{0.8\textwidth}  % Adjust width for multiline author
+				\usebeamerfont{author}\usebeamercolor[fg]{author}\insertauthor
+			\end{minipage}
+		}
+        \put(0,-58){%
+			\begin{minipage}[t]{0.8\textwidth}  % Adjust width for multiline institute
+				\usebeamerfont{institute}\usebeamercolor[fg]{institute}\insertinstitute
+			\end{minipage}
+		}
+		\put(0,-70){%
+			\begin{minipage}[t]{0.8\textwidth}  % Adjust width for multiline date
+				\usebeamerfont{date}\usebeamercolor[fg]{date}\insertdate
+			\end{minipage}
+		}
+        \put(245,-118){\includegraphics[width=180pt]{source/tagline}}
+	\end{picture}
+}
+
+
+
+% ================================================================================
+% Progress Bar with Page Number in Top Right
+% ================================================================================
+
+
+
+\defbeamertemplate{footline}{progress bar with page number top right}{
+	\leavevmode%
+	\ifnum\theframenumber=1
+	\else
+		% Show the progress bar as is
+		\dimen0=\paperwidth
+		\divide\dimen0 by \inserttotalframenumber
+		\multiply\dimen0 by \insertframenumber
+		\edef\progressbarwidth{\the\dimen0}
+
+
+		% Add page number text in the top-right corner
+		\begin{beamercolorbox}[wd=\paperwidth,ht=12pt,dp=3pt]{}
+			\hfill \insertframenumber{} / \inserttotalframenumber % Displays "current page / total pages" in top right
+		\end{beamercolorbox}
+
+  
+		% Draw the progress bar
+		\begin{beamercolorbox}[wd=\paperwidth,ht=2pt,dp=1pt]{progress bar}
+			\begin{beamercolorbox}[wd=\progressbarwidth,ht=2pt,dp=1pt]{progress bar progress}
+			\end{beamercolorbox}%
+		\end{beamercolorbox}%
+
+
+	\fi
+}
+
+\setbeamertemplate{footline}[progress bar with page number top right]
+
+% last frame
+\newcommand{\backmatter}{
+	\begingroup
+	\setbeamertemplate{headline}{}
+	\setbeamertemplate{footline}{}
+        \addtocounter{framenumber}{-1}
+	\begin{frame}[c]{}
+		\begin{picture}(0,0)
+			\put(78.5,-95){\includegraphics[width=.5\paperwidth]{source/Thank.pdf}}
+		\end{picture}
+	\end{frame}
+\endgroup
+}
+
+% Style of sections and subsections in ToCs
+\setbeamertemplate{section in toc}{
+    % Styled section with a triangle symbol and bold font
+    $\blacktriangleright$~\textbf{\inserttocsection}
+}
+\setbeamertemplate{subsection in toc}{
+    % Smaller font for subsections with bullet and vertical display
+    \vspace{0.2em}  % Add space between subsections
+    \hspace{2em} {\scriptsize$\bullet$~\inserttocsubsection}\par
+}
+\setbeamertemplate{frametitle continuation}{}
+
+% Begin of sections with background image and display of subsections vertically
+\AtBeginSection[]
+{
+    \begingroup
+    % Set the background image
+    \usebackgroundtemplate{
+        \includegraphics[width=\paperwidth,height=\paperheight]{source/silhouette}
+    }
+    
+    \begin{frame}{Contents}
+        % Display table of contents with current section and its subsections
+        \tableofcontents[currentsection,hideothersubsections]
+    \end{frame}
+    
+    % Clear the background template after this frame
+    \usebackgroundtemplate{}
+    \endgroup
+}
+
+
+
+
+% In the preamble
+\newcommand{\cols}[1]{%
+    \begin{columns}[t] % 't' ensures top alignment
+        #1
+    \end{columns}
+}
+
+\newcommand{\col}[2][0.5]{%
+    \begin{column}{#1\textwidth}
+        \vspace*{-0.7cm} 
+        #2
+    \end{column}%
+}
+
+
+\newcommand{\backupbegin}{
+	\newcounter{framenumberappendix}
+	\setcounter{framenumberappendix}{\value{framenumber}}
+}
+\newcommand{\backupend}{
+	\addtocounter{framenumberappendix}{-\value{framenumber}}
+	\addtocounter{framenumber}{\value{framenumberappendix}} 
+}
+
+
+
+
+
+
+% Define the \highlightarea command
+% Arguments:
+% #1 = path to the image file
+% #2 = width of the full background image
+% #3 = x-offset of the highlight box (relative to image)
+% #4 = y-offset of the highlight box (relative to image)
+% #5 = width of the highlight box
+% #6 = height of the highlight box
+% #7 = x-offset of the pdfcomment (relative to image)
+% #8 = y-offset of the pdfcomment (relative to image)
+% #9 = text for the pdfcomment
+\newcommand{\highlightarea}[9]{%
+    \begin{tikzpicture}
+        % Place the background image
+        \node[anchor=south west,inner sep=0] (image) at (0,0)
+        {\includegraphics[width=#2]{#1}};
+        
+        % Define the spotlight area using a semi-transparent overlay with a cutout
+        \begin{scope}[x={(image.south east)}, y={(image.north west)}]
+            % Draw a semi-transparent overlay covering the entire image
+            \fill[white, opacity=0.8, even odd rule] 
+                (0,0) rectangle (1,1)    % Full overlay rectangle
+                (#3,#4) rectangle ++(#5,#6);  % Clear spotlight area
+            
+            % Place the pdfcomment over the highlighted area
+            \node at ([xshift=#7*#2, yshift=#8*#2]image.south west) 
+                {\pdfmarkupcomment[markup=Highlight,color=yellow]{#9}{Info}};
+        \end{scope}
+    \end{tikzpicture}%
+}
+
+
+% Change figure label to "Fig." and set captions to \scriptsize
+\captionsetup{labelformat=simple, labelsep=colon, font=scriptsize}
+\renewcommand{\figurename}{Fig.}
+
+\newcommand{\capso}[3]{
+    \caption{#1}
+    \vspace{-0.5em} % Adjust spacing as needed
+    \tiny Source: \href{#2}{#3}
+}
+
+
+% Set footnote text size to \tiny
+\renewcommand{\footnotesize}{\tiny}
+
+% Redefine footnote numbering to start from 1 instead of 0
+\makeatletter
+\renewcommand{\thefootnote}{\number\numexpr\value{footnote}+1\relax}
+\renewcommand{\@makefnmark}{\hbox{\@textsuperscript{\normalfont\thefootnote}}}
+\makeatother

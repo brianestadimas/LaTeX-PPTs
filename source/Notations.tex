@@ -1,0 +1,51 @@
+\usepackage{color}
+\usepackage{braket}
+\usepackage{bbm}
+\usepackage{pifont} 
+
+
+\definecolor{darkgreen}{RGB}{0,128,0}
+\newcommand{\red}[1]{\textcolor{red}{#1}}
+\newcommand{\blue}[1]{\textcolor{blue}{#1}}
+\newcommand{\green}[1]{\textcolor{green}{#1}}
+\newcommand{\darkgreen}[1]{\textcolor{darkgreen}{#1}}
+\newcommand{\white}[1]{\textcolor{white}{#1}}
+\newcommand{\mynote}[1]{
+    \noindent
+    \red{
+        \framebox{
+            $\blacktriangleright$
+            \small{\textsf{#1}}
+            $\blacktriangleleft$
+        }
+    }
+}
+
+\newcommand{\M}[1]{\boldsymbol{#1}}
+\newcommand{\RV}[1]{\mathsf{#1}}
+\newcommand{\rv}[1]{\mathsf{#1}}
+\newcommand{\B}[1]{\mathbf{#1}}
+
+%\newcommand{\Prob}[1]{\mathbb{P}\left\{#1\right\}}
+\newcommand{\Prob}[1]{\Pr\left[#1\right]}
+
+\DeclareMathOperator{\tr}{\mathrm{tr}}
+\DeclareMathAlphabet{\mathams}{U}{msb}{m}{n}
+\newcommand{\N}{\mathbbmss{N}}
+\newcommand{\R}{\mathbbmss{R}}
+\newcommand{\C}{\mathbbmss{C}}
+\newcommand{\Z}{\mathbbmss{Z}}
+\newcommand{\imU}{\imath}
+
+\newcommand{\PX}{\M{\sigma}_\mathrm{x}}
+\newcommand{\PY}{\M{\sigma}_\mathrm{y}}
+\newcommand{\PZ}{\M{\sigma}_\mathrm{z}}
+\newcommand{\GHZ}{\ket{\mathsf{GHZ}}}
+\newcommand{\Bell}{\ket{\mathsf{Bell}}}
+\newcommand{\CNOT}{\mathsf{CNOT}}
+
+
+\newcommand{\dSum}[2]{\mathrm{sum}_{#1}\left(#2\right)}
+
+\newcommand{\bList}{\begin{dingautolist}{182}}
+\newcommand{\eList}{\end{dingautolist}}
